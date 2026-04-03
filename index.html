@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailGuard AI - Spam Detection Engine</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    
+    <div class="layout-container">
+        <header class="top-nav">
+            <div class="brand">
+                <i class="bi bi-shield-check shield-icon"></i>
+                <h1>MailGuard AI</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse-dot"></span> Core NLP Active
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Column: Input -->
+            <section class="input-section glass-panel">
+                <div class="panel-header">
+                    <h2><i class="bi bi-envelope-open"></i> Email Sandbox</h2>
+                    <button class="btn-clear" onclick="clearText()"><i class="bi bi-trash"></i> Clear</button>
+                </div>
+                <div class="textarea-wrapper">
+                    <textarea id="email-input" placeholder="Paste email payload here for threat analysis..."></textarea>
+                    <div class="scan-line"></div>
+                </div>
+                
+                <div class="manual-train-controls mt-2">
+                    <p class="text-sm text-dim mb-1">Make a mistake? Correct the AI:</p>
+                    <div class="btn-group">
+                        <button class="btn-train bg-green" onclick="trainFromUI('ham')"><i class="bi bi-check2-circle"></i> Mark Safe</button>
+                        <button class="btn-train bg-red" onclick="trainFromUI('spam')"><i class="bi bi-shield-x"></i> Mark Spam</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Analysis -->
+            <section class="analysis-section">
+                <!-- Primary Score Card -->
+                <div class="glass-panel score-card" id="verdict-panel">
+                    <div class="gauge-container">
+                        <svg viewBox="0 0 100 50" class="gauge">
+                            <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" />
+                            <path class="gauge-fill" id="gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-dasharray="125" stroke-dashoffset="125" />
+                        </svg>
+                        <div class="gauge-label">
+                            <span id="spam-percentage">0%</span>
+                            <small>Threat Level</small>
+                        </div>
+                    </div>
+                    
+                    <div class="verdict-text">
+                        <h2 id="final-verdict" class="safe-text">SAFE</h2>
+                        <p id="verdict-desc" class="text-dim">No significant threats detected.</p>
+                    </div>
+                </div>
+
+                <!-- Word Breakdown Card -->
+                <div class="glass-panel breakdown-card">
+                    <div class="panel-header">
+                        <h2><i class="bi bi-heptagon-half"></i> Linguistic Threat Vectors</h2>
+                    </div>
+                    <div class="word-cloud" id="word-breakdown">
+                        <p class="text-dim text-center py-2">Paste text to analyze individual word triggers.</p>
+                        <!-- Words injected here -->
+                    </div>
+                </div>
+
+                <!-- Phishing Analysis Card -->
+                <div class="glass-panel links-card" id="links-panel" style="display: none;">
+                    <div class="panel-header">
+                        <h2><i class="bi bi-link-45deg" style="color: var(--accent-red)"></i> URL Threat Payloads</h2>
+                    </div>
+                    <ul class="url-list" id="detected-urls">
+                        <!-- URLs injected here -->
+                    </ul>
+                </div>
+
+                <!-- System Stats -->
+                <div class="system-stats">
+                    <div class="stat-box">
+                        <span class="stat-value" id="stat-words">0</span>
+                        <span class="stat-label">Words Scanned</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="stat-vocab">0</span>
+                        <span class="stat-label">Vocab Memory</span>
+                    </div>
+                    <button class="btn-wipe" onclick="wipeMemory()">
+                        <i class="bi bi-hdd-network"></i> Wipe Memory
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- AI Core Scripts -->
+    <script src="naiveBayes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
